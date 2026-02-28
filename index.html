@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อสอบปกครองชุดพิเศษ 7 — Agile Structure, CSV, IFCE, Cyber Security</title>
+    <meta name="description"
+        content="แบบทดสอบความรู้กฎหมายปกครอง ชุดพิเศษที่ 7 Agile Structure, CSV, Digital Government, Platform, e-Service, IFCE, Cyber Security พร้อมเสียงอธิบายและระบบ Spaced Repetition">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Mitr:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ======================== START SCREEN ======================== -->
+    <div id="start-screen" class="screen active">
+        <div class="start-container">
+
+            <div class="logo-area">
+                <div class="logo-icon">⚖️</div>
+                <span class="logo-badge">SPECIAL EP.7</span>
+            </div>
+
+            <h1 class="start-title">ข้อสอบพิเศษชุด 7<br>ศาลปกครอง</h1>
+            <p class="start-subtitle">Agile Structure · CSV · Digital Gov · IFCE · Cyber Security</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">ข้อสอบ</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">🔊</span>
+                    <span class="stat-label">มีเสียงอธิบาย</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">ตัวเลือก/ข้อ</span>
+                </div>
+            </div>
+
+            <div class="tag-strip">
+                <span class="tag tag-coral">🎯 Spaced Repetition</span>
+                <span class="tag tag-sage">🔊 ฟังเสียงเอง</span>
+                <span class="tag tag-amber">🎚️ ปรับความเร็ว</span>
+            </div>
+
+            <p class="mode-label">เลือกโหมดการทำข้อสอบ</p>
+
+            <div class="mode-grid">
+                <button class="btn-mode btn-mode-normal" id="btn-normal" onclick="startQuiz('normal')">
+                    <span class="mode-icon">📋</span>
+                    <span class="mode-title">โหมดปกติ</span>
+                    <span class="mode-desc">ไหลตามลำดับ 1→10<br>ตอบครั้งเดียวแล้วผ่าน</span>
+                </button>
+                <button class="btn-mode btn-mode-spaced" id="btn-spaced" onclick="startQuiz('spaced')">
+                    <span class="mode-icon">🔁</span>
+                    <span class="mode-title">Spaced Rep</span>
+                    <span class="mode-desc">สุ่มข้อ ตอบถูก 2 ครั้ง<br>จึงผ่านแต่ละข้อ</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ======================== QUIZ SCREEN ======================== -->
+    <div id="quiz-screen" class="screen">
+
+        <header class="quiz-header">
+            <div class="header-left">
+                <span class="quiz-badge" id="mode-badge">📋 โหมดปกติ</span>
+            </div>
+            <div class="header-center">
+                <div class="progress-info">
+                    <span id="mastered-count">0</span>/<span id="total-count">10</span>
+                    <span class="progress-label">ผ่านแล้ว / ทั้งหมด</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="attempt-info">รอบที่ <span id="attempt-count">1</span></span>
+            </div>
+        </header>
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <main class="quiz-content">
+
+            <div class="question-card" id="question-card">
+                <div class="question-meta">
+                    <span class="question-number" id="question-number">ข้อที่ 1</span>
+                    <div class="mastery-dots" id="mastery-dots">
+                        <div class="dot" id="dot-1"></div>
+                        <div class="dot" id="dot-2"></div>
+                    </div>
+                </div>
+                <p class="question-text" id="question-text"></p>
+            </div>
+
+            <div class="choices-container" id="choices-container"></div>
+
+            <div class="explanation-card" id="explanation-card" style="display:none;">
+                <div class="explanation-header">
+                    <span class="explanation-icon" id="explanation-icon">✅</span>
+                    <span class="explanation-title" id="explanation-title"></span>
+                </div>
+                <p class="explanation-text" id="explanation-text"></p>
+
+                <div class="audio-section">
+                    <div class="audio-header">
+                        <span class="audio-label">🎧 เสียงอธิบาย</span>
+                        <div class="speed-controls">
+                            <button class="speed-btn" data-speed="0.5" onclick="setSpeed(0.5)">0.5×</button>
+                            <button class="speed-btn" data-speed="0.75" onclick="setSpeed(0.75)">0.75×</button>
+                            <button class="speed-btn active" data-speed="1" onclick="setSpeed(1)">1×</button>
+                            <button class="speed-btn" data-speed="1.25" onclick="setSpeed(1.25)">1.25×</button>
+                            <button class="speed-btn" data-speed="1.5" onclick="setSpeed(1.5)">1.5×</button>
+                            <button class="speed-btn" data-speed="2" onclick="setSpeed(2)">2×</button>
+                        </div>
+                    </div>
+
+                    <button class="btn-play-audio" id="btn-play-audio" onclick="toggleAudio()">
+                        <span id="audio-btn-icon">▶</span>
+                        <span id="audio-btn-text">กดฟังเสียงอธิบาย</span>
+                    </button>
+
+                    <div class="audio-progress-wrap" id="audio-progress-wrap" style="display:none;">
+                        <div class="audio-time" id="audio-time">0:00 / 0:00</div>
+                        <div class="audio-progress-bar-bg" id="audio-progress-bar" onclick="seekAudio(event)">
+                            <div class="audio-progress-fill" id="audio-progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-next" id="btn-next" onclick="nextQuestion()">
+                    <span id="btn-next-text">ข้อถัดไป</span>
+                    <span>→</span>
+                </button>
+            </div>
+
+        </main>
+
+        <audio id="audio-player" preload="auto"></audio>
+    </div>
+
+    <!-- ======================== RESULT SCREEN ======================== -->
+    <div id="result-screen" class="screen">
+        <div class="result-container">
+            <div class="result-icon">🏆</div>
+            <h2 class="result-title">ทำเสร็จแล้ว!</h2>
+            <p class="result-subtitle">สรุปผลการทำข้อสอบพิเศษชุด 7</p>
+
+            <div class="result-stats">
+                <div class="result-stat">
+                    <span class="result-stat-number" id="result-total-attempts">—</span>
+                    <span class="result-stat-label">ครั้งที่ตอบทั้งหมด</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-number" id="result-wrong">—</span>
+                    <span class="result-stat-label">ตอบผิด</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-number" id="result-accuracy">—</span>
+                    <span class="result-stat-label">ความแม่นยำ</span>
+                </div>
+            </div>
+
+            <button class="btn-restart" onclick="restartQuiz()">
+                <span>🔄</span>
+                <span>เลือกโหมดใหม่</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
